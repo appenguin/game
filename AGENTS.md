@@ -26,21 +26,25 @@ No backend. All data stored locally (localStorage / Capacitor Storage).
 src/
   main.ts             Entry point, orientation lock, auto-pause, Android back button
   core/
+    constants.ts      Physics, health, scoring, timer and layout constants (pure, no Phaser)
     tricks.ts         Trick types, constants, scoring helpers (pure, no Phaser)
     difficulty.ts     Difficulty zones, spawn weights, speed profiles (pure, no Phaser)
     music.ts          Music pattern definitions, level thresholds (pure, no Phaser)
     storage.ts        High score persistence (localStorage, per-difficulty)
   engine/
     game.ts           Phaser config
+    Textures.ts       Procedural textures (particles, snow background, ramp, fish)
     scenes/
       BootScene.ts    Difficulty selection menu, sound/music toggles, high score display, hides splash screen, launches Run
       RunScene.ts     Gameplay orchestrator, pause/game-over menus, saves high scores
     systems/
       Input.ts        Keyboard + touch + steer/trick buttons + ESC pause
       Spawner.ts      Obstacle spawning, scrolling, collision, hit tracking
-      Music.ts        Strudel lifecycle, score-driven layer progression
+      Music.ts        Strudel lifecycle, distance-driven layer progression
+      HUD.ts          Top bar (score, distance, speed, level), health bar, floating trick/status text
+      Menu.ts         Pause and game-over menu overlay, keyboard + touch navigation
       SFX.ts          Procedural sound effects (Web Audio API synthesis, no audio files)
-      Haptics.ts      Vibration feedback (Web Vibration API, Android only)
+      Haptics.ts      Haptic feedback (Capacitor Haptics plugin, no-op on web)
       Effects.ts      Snow spray, ski trail, event particle bursts, ice sparkle, tree snow
   strudel.d.ts        TypeScript declarations for @strudel/web
   platform/           (planned) Platform adapters (web vs Capacitor)
@@ -52,9 +56,13 @@ penguin_images/       Source images (processed by build script)
   trees.png           Source tree image (2x2 grid of 4 snow-covered trees)
   rocks.png           Source rock image (2x2 grid of 4 snow-covered rocks)
 scripts/
-  build-sprites.py    Generates penguin-sheet.png + tree-sheet.png from penguin_images/
+  build-sprites.py    Generates penguin-sheet.png, tree-sheet.png + rock-sheet.png from penguin_images/
+  download-samples.sh Downloads the TR-909 drum samples into public/samples/
+docs/
+  phaser-reference.md Local Phaser 3 API reference
 index.html            HTML entry point + splash screen
 vite.config.ts        Vite + PWA config
+tasks.md              Open tasks (an item is removed when done)
 android/              Android APK wrapper (Capacitor)
   www/                Bundled game assets (copied from dist/)
   android/            Android project (Gradle, Java)
@@ -106,7 +114,7 @@ android/              Android APK wrapper (Capacitor)
 - Obstacles pre-spawned across the visible area on scene load so the slope isn't empty; game and music start immediately
 - Obstacles persist after being hit (marked with `hit` flag to prevent re-triggering); only fish are removed on collection
 - Event particle bursts on collisions and landings; camera bump on landing
-- Snowstorm at 2000-3000m (tied to solo): 500 screen-fixed snowflake circles (`setScrollFactor(0)`) with organic wind gusts (160 px/s max); wind pushes penguin and obstacles laterally (5× push when airborne); white overlay reduces visibility; +30% air time during storm; ramps up over 100m, ends when solo ends
+- Snowstorm at about 2100-2800m (tied to the solo's music level, not to distance, so it starts and ends on the 4-bar boundary after each threshold): 500 screen-fixed snowflake circles (`setScrollFactor(0)`) with organic wind gusts (160 px/s max); wind pushes penguin and obstacles laterally (5× push when airborne); white overlay reduces visibility; +30% air time during storm; ramps up over 100m, ends when solo ends
 - UI pinned to screen with `setScrollFactor(0)` on each element individually (not via container, which breaks Phaser touch hit testing): HUD bar, buttons, menus
 
 ## Depth layering
@@ -174,7 +182,7 @@ Obstacle spawn difficulty (distance zones 0-3 at 300/800/1500m) is separate and 
 Procedural layered music powered by **Strudel** (`@strudel/web`). TR-909 drum samples bundled locally in `public/samples/` for offline/Android playback.
 
 - 16-level progressive arrangement (0-15) driven by distance (meters), not score — instruments enter one at a time
-- Starts with Bmin9 triangle chord pad, builds through sawtooth bass, drums (bd, hh, sd), ghost snares (TR-909), saw leads with `arrange()` cycling, bass progressions, to full solo at 2000m. Solo runs 2000-3000m with storm, then drops back to groove (bass4 + drums) post-solo
+- Starts with Bmin9 triangle chord pad, builds through sawtooth bass, drums (bd, hh, sd), ghost snares (TR-909), saw leads with `arrange()` cycling, bass progressions, to full solo at 2100m. Solo runs 2100-2800m with storm (`LEVEL_THRESHOLDS` in `src/core/music.ts`), then drops back to groove (bass4 + drums) post-solo
 - Key: B minor. Tempo: BASE_BPM 140, per-difficulty: Easy 110, Medium 124, Hard 140 BPM (fixed throughout game)
 - Level changes quantised to 4-bar boundaries for musical coherence
 - On init, the full arrangement plays silently (`gain(0)`) for 500ms to preload all samples

@@ -11,7 +11,7 @@ A penguin downhill ski game. Dodge obstacles, hit ramps, perform tricks mid-air,
 - **3 difficulty levels** -- Easy, Medium, Hard with different speed caps and acceleration
 - **Health bar** -- regenerating health with speed-scaled rock damage, tree chip damage, fish healing
 - **Procedural music** -- 16-layer progressive arrangement powered by Strudel, builds as you travel further
-- **Snowstorm** -- at 2000m, wind gusts push you and reduce visibility
+- **Snowstorm** -- at 2100m, wind gusts push you and reduce visibility
 - **PWA** -- install to home screen for offline play
 - **Android APK** -- bundled Capacitor build, all assets included
 

@@ -248,10 +248,10 @@ npm run preview            # Preview production build
 
 ### Release signing
 
-- Keystore: `android/penguinski-release.jks` (gitignored, back up separately)
-- Signing config in `android/android/gradle.properties` (RELEASE_STORE_FILE, RELEASE_KEY_ALIAS, passwords)
-- `build.gradle` conditionally reads signing config when properties are present
-- Keystore validity: 10,000 days (~27 years)
+- Keystore: `android/penguinski-release.jks` (gitignored, back up separately: losing it means installed copies must be uninstalled, losing their saved data, before a newly signed APK installs)
+- Passwords and alias in `android/android/keystore.properties` (gitignored); template in `android/android/keystore.properties.example`. Never put them in `gradle.properties`, which is tracked
+- `app/build.gradle` reads `keystore.properties` when it exists; without it, debug builds still work and release builds come out unsigned
+- Current key: RSA 4096, created 2026-12-12, valid 10,000 days (~27 years), certificate SHA-256 `25:E1:B1:43:1B:E8:3F:88:68:F6:47:9B:0E:5A:C1:29:36:35:68:62:87:8D:F3:BB:00:9D:98:CD:80:AE:35:85`. It replaced an earlier key whose passwords had been committed; APKs signed with the old key will not update in place
 
 ## Git standards
 

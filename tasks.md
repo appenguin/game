@@ -9,16 +9,6 @@ once given, so a removed item leaves a gap.
 
 ## A. Fix first
 
-- [ ] **A1. Release signing passwords are in a tracked file.**
-  `android/android/gradle.properties` holds `RELEASE_STORE_PASSWORD` and
-  `RELEASE_KEY_PASSWORD` in plain text, and the repo is public. The keystore
-  (`penguinski-release.jks`) is gitignored and no APK carries the private key,
-  so the passwords alone cannot sign a build. Fix: move the three
-  `RELEASE_*` secrets to a gitignored file (`~/.gradle/gradle.properties`, or a
-  local properties file `build.gradle` reads), keep a placeholder in the
-  tracked file, and update "Release signing" in `AGENTS.md`. Changing the
-  passwords (`keytool -storepasswd`, `-keypasswd`) and removing them from git
-  history (a force push) are separate decisions for the maintainer.
 - [ ] **A2. The PWA has no drums offline.** The workbox glob in
   `vite.config.ts` has no `wav`, so the service worker does not precache the
   23 TR-909 samples in `public/samples/`, and `AGENTS.md` says it precaches

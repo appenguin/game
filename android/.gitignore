@@ -25,6 +25,7 @@ www/
 .DS_Store
 Thumbs.db
 
-# Keystore (keep secure, don't commit)
+# Keystore and its passwords (keep secure, don't commit)
 *.jks
 *.keystore
+android/keystore.properties

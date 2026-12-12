@@ -182,7 +182,7 @@ Obstacle spawn difficulty (distance zones 0-3 at 300/800/1500m) is separate and 
 Procedural layered music powered by **Strudel** (`@strudel/web`). TR-909 drum samples bundled locally in `public/samples/` for offline/Android playback.
 
 - 16-level progressive arrangement (0-15) driven by distance (meters), not score — instruments enter one at a time
-- Starts with Bmin9 triangle chord pad, builds through sawtooth bass, drums (bd, hh, sd), ghost snares (TR-909), saw leads with `arrange()` cycling, bass progressions, to full solo at 2100m. Solo runs 2100-2800m with storm (`LEVEL_THRESHOLDS` in `src/core/music.ts`), then drops back to groove (bass4 + drums) post-solo
+- Starts with Bmin9 triangle chord pad, builds through sawtooth bass, drums (bd, hh, sd), ghost snares (TR-909), saw leads with `arrange()` cycling, bass progressions, to full solo at 2100m. Solo runs 2100-2800m with storm (`LEVEL_THRESHOLDS` in `src/core/music.ts`), then drops to a post-solo groove (bass4, drums, ghost snares and lead2). Ghost snares sit out under the first lead (levels 9-10) and the solo (14) so the leads stay clear
 - Key: B minor. Tempo: BASE_BPM 140, per-difficulty: Easy 110, Medium 124, Hard 140 BPM (fixed throughout game)
 - Level changes quantised to 4-bar boundaries for musical coherence
 - On init, the full arrangement plays silently (`gain(0)`) for 500ms to preload all samples

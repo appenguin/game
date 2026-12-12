@@ -21,9 +21,8 @@ once given, so a removed item leaves a gap.
 Each changes scoring or game feel: agree the design before building it.
 
 - [ ] **B1. Music polish.** The arrangement in `src/core/music.ts` has the
-  idea and needs variation and refinement. When the post-solo groove
-  (level 15) settles, update its description under "Music" in `AGENTS.md`,
-  which says "bass4 + drums".
+  idea and needs variation and refinement. Keep the "Music" section of
+  `AGENTS.md` in step with each level's mix.
 - [ ] **B2. Balance tuning:** scoring, obstacle density, storm difficulty.
 - [ ] **B3. Share button for scores** on the game-over menu.
 - [ ] **B4. Combo decay.** A combo lasts until a crash or a tree hit; a

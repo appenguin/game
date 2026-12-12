@@ -148,7 +148,7 @@ export function getPatternForLevel(level: number): any {
   const lead3 = note(`<
 b4 d5 f#5 d5 f#5 e5 f#5 g5 a5 b5 f#5 d5 f#5 e5 d5 c#5
 b4 c#5 d5 c#5 e5 d5 c#5 d5 f#5 e5 d5 e5 f#5 e5 d5 bb4
-b4 _ _ _ b4 d5 f#5 b5 a5 b5 f#5 d5 f#5 g5 a5 b5
+b4 _ _ _ b4 d5 f#5 b5 a5 b5 a5 b5 f#5 g5 a5 b5
 b4 c#5 d5 c#5 e5 d5 c#5 d5 f#5 e5 d5 e5 f#5 e5 d5 c#5
 
 b4 - b4 - c#5 - c#5 - d5 c#5 d5 c#5 f#5 e5 d5 c#5
@@ -158,10 +158,10 @@ b4 c#5 d5 c#5 e5 d5 c#5 d5 f#5 e5 d5 e5 f#5 e5 d5 c#5
 
 b4 d5 f#5 d5 b4 d5 f#5 d5 b4 d5 a5 d5 b4 d5 a5 d5
 b4 c#5 d5 c#5 e5 d5 c#5 d5 f#5 e5 d5 e5 f#5 e5 d5 bb4
-b4 d5 a5 d5 b4 d5 b5 d5 b4 d5 c#6 d5 b4 d5 b4 d5
+b4 d5 a5 d5 b4 d5 b5 d5 b4 d5 c#6 d5 b4 d5 b5 d5
 b4 c#5 d5 c#5 e5 d5 c#5 d5 f#5 e5 d5 e5 f#5 e5 d5 c#5
 
-b4 _ b4 _ c#5 _ c#5 _ d5 c#5 d5 c#5 f#5 e5 d5 c#5
+b4 - b4 - c#5 - c#5 - d5 c#5 d5 c#5 f#5 e5 d5 c#5
 b4 d5 f#5 d5 f#5 a5 c#5 f#5 g5 f#5 e5 d5 b4 _ _ c#5
 b4 b4 b4 b4 b4 d5 f#5 b5 a5 b5 a5 b5 f#5 g5 a5 b5
 b4 c#5 d5 c#5 e5 d5 c#5 d5 f#5 e5 d5 e5 f#5 e5 d5 c#5
@@ -179,13 +179,13 @@ b4 c#5 d5 c#5 e5 d5 c#5 d5 f#5 e5 d5 e5 f#5 e5 d5 c#5
     case 6:  return stack(bass, kick, hh, snare);
     case 7:  return stack(bass2, kick, hh, snare);
     case 8:  return stack(bass2, kick, hh, snare, ghost);
-    case 9:  return stack(bass2, kick, hh, snare, ghost, lead);
-    case 10: return stack(bass, kick, hh, snare, ghost, lead);
+    case 9:  return stack(bass2, kick, hh, snare, lead);
+    case 10: return stack(bass, kick, hh, snare, lead);
     case 11: return stack(bass3, kick, hh, snare, ghost);
     case 12: return stack(bass4, kick, hh, snare, ghost);
     case 13: return stack(bass4, kick, hh, snare, ghost, lead2);
-    case 14: return stack(bass3, kick, hh, snare, ghost, lead3);
-    case 15: return stack(bass4, kick, hh, snare, ghost);
+    case 14: return stack(bass3, kick, hh, snare, lead3);
+    case 15: return stack(bass4, kick, hh, snare, ghost, lead2);
     default: return silence;
   }
 }

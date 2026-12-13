@@ -83,7 +83,7 @@ android/              Android APK wrapper (Capacitor)
 
 ## Constraints
 
-- Offline-first: PWA with service worker already precaches all assets (vite-plugin-pwa)
+- Offline-first: the service worker (vite-plugin-pwa) precaches every asset, the drum samples included. After changing the `workbox` options in `vite.config.ts`, check that `dist/sw.js` lists no URL twice: with a duplicate, workbox throws on startup and the worker installs but caches nothing, with no visible error. The manifest icons are added by the plugin, so `globIgnores` keeps them out of the glob
 - Touch-first controls with on-screen steer + trick buttons, keyboard as secondary. Input priority: keyboard > touch. Portrait orientation locked.
 - Must run at stable FPS on mid-tier Android
 - No remote code loading (App Store requirement)

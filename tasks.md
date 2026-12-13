@@ -7,15 +7,6 @@ Completed work is not listed here: an item is removed when it is done, never
 ticked. The git history and the pull requests are the record. IDs stay fixed
 once given, so a removed item leaves a gap.
 
-## A. Fix first
-
-- [ ] **A2. The PWA has no drums offline.** The workbox glob in
-  `vite.config.ts` has no `wav`, so the service worker does not precache the
-  23 TR-909 samples in `public/samples/`, and `AGENTS.md` says it precaches
-  all assets. The APK is unaffected: it bundles everything. Fix: add `wav` to
-  `globPatterns`, rebuild, check that `dist/sw.js` lists every sample, then
-  reload the deployed game offline.
-
 ## B. Gameplay and features
 
 Each changes scoring or game feel: agree the design before building it.
@@ -52,6 +43,12 @@ Each changes scoring or game feel: agree the design before building it.
 - [ ] **C4. Strudel init failure is swallowed.** `Music.init()` logs a
   warning and every later music call does nothing. Surface it: for example,
   show the music toggle as unavailable on the boot screen.
+- [ ] **C6. Check that init really preloads every sample.** `Music.init()`
+  plays the full arrangement silently for 500ms so Strudel fetches the
+  samples. In a headless browser test only the first kick was fetched in
+  the five seconds after init; the others would then load on first use,
+  mid-run. Confirm in a real browser, and if so play the preload for a full
+  bar or fetch the samples directly.
 - [ ] **C5. Dead code.**
   - `getBaseSpeed` and the `accel` field of `SPEED_PROFILES` in
     `src/core/difficulty.ts`, left from before the force model.

@@ -52,7 +52,12 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,png,jpg,svg,woff2}"],
+        // wav: the TR-909 drum samples in public/samples/, needed offline
+        globPatterns: ["**/*.{js,css,html,png,jpg,svg,woff2,wav}"],
+        // The plugin already adds the manifest icons, with a revision. Globbing
+        // them too lists each twice (once with no revision, as they sit under
+        // assets/), and workbox then throws on startup and precaches nothing.
+        globIgnores: ["assets/icons/**"],
       },
     }),
   ],
